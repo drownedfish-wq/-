@@ -1,0 +1,103 @@
+/**
+ * 下方引入的为Tuniao UI的集成样式文件，为scss预处理器，其中包含了一些"tn-"开头的自定义变量
+ * 使用的时候，请将下面的一行复制到您的uniapp项目根目录的uni.scss中即可
+ * Tuniao UI自定义的css类名和scss变量，均以"tn-"开头，不会造成冲突，请放心使用 
+ */
+
+@import 'tuniao-ui/theme.scss';
+@import 'uview-ui/theme.scss';
+$uni-color-primary: #007aff;
+$uni-color-success: #4cd964;
+$uni-color-warning: #f0ad4e;
+$uni-color-error: #dd524d;
+
+/* 文字基本颜色 */
+$uni-text-color:#333;//基本色
+$uni-text-color-inverse:#fff;//反色
+$uni-text-color-grey:#999;//辅助灰色，如加载更多的提示信息
+$uni-text-color-placeholder: #808080;
+$uni-text-color-disable:#c0c0c0;
+
+/* 背景颜色 */
+$uni-bg-color:#ffffff;
+$uni-bg-color-grey:#f8f8f8;
+$uni-bg-color-hover:#f1f1f1;//点击状态颜色
+$uni-bg-color-mask:rgba(0, 0, 0, 0.4);//遮罩颜色
+
+/* 边框颜色 */
+$uni-border-color:#c8c7cc;
+
+/* 尺寸变量 */
+
+/* 文字尺寸 */
+$uni-font-size-sm:12px;
+$uni-font-size-base:14px;
+$uni-font-size-lg:16;
+
+/* 图片尺寸 */
+$uni-img-size-sm:20px;
+$uni-img-size-base:26px;
+$uni-img-size-lg:40px;
+
+/* Border Radius */
+$uni-border-radius-sm: 2px;
+$uni-border-radius-base: 3px;
+$uni-border-radius-lg: 6px;
+$uni-border-radius-circle: 50%;
+
+/* 水平间距 */
+$uni-spacing-row-sm: 5px;
+$uni-spacing-row-base: 10px;
+$uni-spacing-row-lg: 15px;
+
+/* 垂直间距 */
+$uni-spacing-col-sm: 4px;
+$uni-spacing-col-base: 8px;
+$uni-spacing-col-lg: 12px;
+
+/* 透明度 */
+$uni-opacity-disabled: 0.3; // 组件禁用态的透明度
+
+/* 文章场景相关 */
+$uni-color-title: #2C405A; // 文章标题颜色
+$uni-font-size-title:20px;
+$uni-color-subtitle: #555555; // 二级标题颜色
+$uni-font-size-subtitle:26px;
+$uni-color-paragraph: #3F536E; // 文章段落颜色
+$uni-font-size-paragraph:15px;
+
+
+/* ============================================================
+ * Meridian Warm / 经线之暖 —— 全站统一设计 Token
+ * 唯一暖色体系：陶土地平线 + 奶油纸 + 暖墨炭 + 单点冷灰绿
+ * 所有页面主色 / 背景 / 分割线 / 圆角 必须引用此处变量，
+ * 禁止再硬编码 #FF5000 / #FF6B35 / #007aff / #10b981 等散色。
+ * 详细哲学见项目根目录《界面优化-设计哲学-Meridian-Warm.md》
+ * ============================================================ */
+
+/* —— 主色板 —— */
+$warm-ink:           #2A2622;  // 暖墨炭：主文字
+$warm-ink-60:        rgba(42, 38, 34, .60); // 辅助文字
+$warm-ink-40:        rgba(42, 38, 34, .45); // 次要文字 / tabbar 未激活
+$warm-horizon:       #C75B26;  // 陶土地平线：主强调色（按钮/激活态/链接）
+$warm-horizon-deep:  #A8471C;  // 深陶土：渐变深端 / 按下态
+$warm-horizon-soft:  #F3E4D8;  // 陶土淡晕：选中底色 / tag 底
+$warm-paper:         #F7F1E6;  // 奶油纸：卡片 / tabbar 底
+$warm-cream:         #FBF7EF;  // 浅奶油：页面背景
+$warm-sage:          #8A9A82;  // 冷灰绿：唯一冷色，用于成功/静态状态
+$warm-line:          rgba(42, 38, 34, .08); // 暖分割线
+$warm-line-strong:   rgba(42, 38, 34, .16); // 强分割线 / 描边
+
+/* —— 圆角阶梯（单一来源，禁止散用 10rpx / 28rpx 各写各的）—— */
+$radius-xs: 8rpx;
+$radius-sm: 16rpx;
+$radius-md: 24rpx;
+$radius-lg: 32rpx;
+$radius-pill: 999rpx;
+
+/* —— 间距阶梯（8 的倍数，rpx）—— */
+$space-xs: 8rpx;
+$space-sm: 16rpx;
+$space-md: 24rpx;
+$space-lg: 32rpx;
+$space-xl: 48rpx;

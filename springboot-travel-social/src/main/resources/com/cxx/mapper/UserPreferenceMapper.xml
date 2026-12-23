@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cxx.mapper.UserPreferenceMapper">
+
+    <!-- 查询用户游记中的地点列表（去重，排除空值） -->
+    <select id="selectVisitedCitiesByUserId" resultType="java.lang.String">
+        SELECT DISTINCT location
+        FROM blog
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND status = true
+          AND location IS NOT NULL
+          AND location != ''
+        ORDER BY create_time DESC
+        LIMIT 20
+    </select>
+
+    <!-- 查询用户最近一次发布游记的地点和时间 -->
+    <select id="selectLastTripByUserId" resultType="java.util.Map">
+        SELECT location, create_time AS createTime
+        FROM blog
+        WHERE user_id = #{userId}
+          AND deleted = 0
+          AND status = true
+          AND location IS NOT NULL
+          AND location != ''
+        ORDER BY create_time DESC
+        LIMIT 1
+    </select>
+
+    <!--
+      查询用户 blog 中高频标签（前5个）
+      tag 字段格式：多个标签以英文逗号分隔，如 "三亚,海边,亲子"
+      通过 JSON_TABLE 或 FIND_IN_SET 拆分；MySQL 8 用 JSON_TABLE，5.7 用 UNION 模拟
+      此处采用 UNION + SUBSTRING_INDEX 拆分前3个标签位置，兼容 5.7+
+    -->
+    <select id="selectTopTagsByUserId" resultType="java.lang.String">
+        SELECT tag_val, COUNT(*) AS cnt
+        FROM (
+            SELECT TRIM(SUBSTRING_INDEX(tag, ',', 1)) AS tag_val
+            FROM blog WHERE user_id = #{userId} AND deleted = 0 AND tag IS NOT NULL AND tag != ''
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(tag, ',', 2), ',', -1))
+            FROM blog WHERE user_id = #{userId} AND deleted = 0 AND tag IS NOT NULL AND CHAR_LENGTH(tag) - CHAR_LENGTH(REPLACE(tag, ',', '')) >= 1
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(tag, ',', 3), ',', -1))
+            FROM blog WHERE user_id = #{userId} AND deleted = 0 AND tag IS NOT NULL AND CHAR_LENGTH(tag) - CHAR_LENGTH(REPLACE(tag, ',', '')) >= 2
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(tag, ',', 4), ',', -1))
+            FROM blog WHERE user_id = #{userId} AND deleted = 0 AND tag IS NOT NULL AND CHAR_LENGTH(tag) - CHAR_LENGTH(REPLACE(tag, ',', '')) >= 3
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(tag, ',', 5), ',', -1))
+            FROM blog WHERE user_id = #{userId} AND deleted = 0 AND tag IS NOT NULL AND CHAR_LENGTH(tag) - CHAR_LENGTH(REPLACE(tag, ',', '')) >= 4
+        ) t
+        WHERE tag_val != ''
+        GROUP BY tag_val
+        ORDER BY cnt DESC
+        LIMIT 5
+    </select>
+
+    <!-- 查询用户在 hotel_order 关联 hotel 中的预订城市（从 hotel.address 提取城市） -->
+    <select id="selectHotelCitiesByUserId" resultType="java.lang.String">
+        SELECT DISTINCT h.address AS city
+        FROM hotel_order ho
+        INNER JOIN hotel h ON ho.hotel_id = h.id
+        WHERE ho.user_id = #{userId}
+          AND h.address IS NOT NULL
+          AND h.address != ''
+        ORDER BY ho.create_time DESC
+        LIMIT 10
+    </select>
+
+    <!--
+      查询用户住宿偏好：
+        guestAvg     - 平均同行人数
+        highStarRatio - 高星级（star >= 4）订单占比
+    -->
+    <select id="selectHotelPreferenceByUserId" resultType="java.util.Map">
+        SELECT
+            AVG(ho.guest_num)                                                        AS guestAvg,
+            SUM(CASE WHEN h.star >= 4 THEN 1 ELSE 0 END) / COUNT(ho.id)             AS highStarRatio
+        FROM hotel_order ho
+        INNER JOIN hotel h ON ho.hotel_id = h.id
+        WHERE ho.user_id = #{userId}
+    </select>
+
+    <!--
+      查询用户 checkout_order 消费水平：
+        avgPrice     - 订单均价
+        hasFoodItem  - 是否购买过美食类商品（food_order 中有记录则为1）
+    -->
+    <select id="selectSpendingLevelByUserId" resultType="java.util.Map">
+        SELECT
+            AVG(co.total_price)                                                      AS avgPrice,
+            (SELECT COUNT(*) > 0
+             FROM food_order fo
+             WHERE fo.user_id = #{userId}
+             LIMIT 1)                                                                AS hasFoodItem
+        FROM checkout_order co
+        WHERE co.user_id = #{userId}
+          AND co.status IN (2, 3)
+    </select>
+
+    <!-- 查询用户点赞的游记中高频标签（通过 user_like_blog 关联 blog.tag） -->
+    <select id="selectLikedBlogTopTagsByUserId" resultType="java.lang.String">
+        SELECT tag_val, COUNT(*) AS cnt
+        FROM (
+            SELECT TRIM(SUBSTRING_INDEX(b.tag, ',', 1)) AS tag_val
+            FROM user_like_blog ulb INNER JOIN blog b ON ulb.blog_id = b.id
+            WHERE ulb.user_id = #{userId} AND b.deleted = 0 AND b.tag IS NOT NULL AND b.tag != ''
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(b.tag, ',', 2), ',', -1))
+            FROM user_like_blog ulb INNER JOIN blog b ON ulb.blog_id = b.id
+            WHERE ulb.user_id = #{userId} AND b.deleted = 0 AND b.tag IS NOT NULL AND CHAR_LENGTH(b.tag) - CHAR_LENGTH(REPLACE(b.tag, ',', '')) >= 1
+            UNION ALL
+            SELECT TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(b.tag, ',', 3), ',', -1))
+            FROM user_like_blog ulb INNER JOIN blog b ON ulb.blog_id = b.id
+            WHERE ulb.user_id = #{userId} AND b.deleted = 0 AND b.tag IS NOT NULL AND CHAR_LENGTH(b.tag) - CHAR_LENGTH(REPLACE(b.tag, ',', '')) >= 2
+        ) t
+        WHERE tag_val != ''
+        GROUP BY tag_val
+        ORDER BY cnt DESC
+        LIMIT 5
+    </select>
+
+</mapper>

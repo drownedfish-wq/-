@@ -1,0 +1,72 @@
+# 配置样例：复制为 application.properties 后填入本地真实值（真实文件已被 .gitignore 忽略，不会提交）
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://127.0.0.1:3306/travel_1?serverTimezone=GMT%2B8&characterEncoding=utf8&useUnicode=true
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+spring.jackson.date-format= yyyy-MM-dd HH:mm:ss
+spring.jackson.time-zone= GMT+8
+spring.rabbitmq.host=YOUR_RABBITMQ_HOST
+spring.rabbitmq.port=5672
+spring.rabbitmq.virtual-host=/
+spring.rabbitmq.username=YOUR_RABBITMQ_USERNAME
+spring.rabbitmq.password=YOUR_RABBITMQ_PASSWORD
+mybatis-plus.configuration.log-impl=org.apache.ibatis.logging.stdout.StdOutImpl
+mybatis-plus.mapper-locations=classpath*:com/cxx/mapper/xml/*.xml
+spring.servlet.multipart.max-file-size=100MB
+spring.servlet.multipart.max-request-size=100MB
+spring.main.allow-bean-definition-overriding=true
+logging.level.org.springframework.jdbc.support.JdbcTransactionManager=debug
+server.port=8082
+mybatis-plus.global-config.db-config.logic-delete-field=deleted
+mybatis-plus.global-config.db-config.logic-delete-value=1
+mybatis-plus.global-config.db-config.logic-not-delete-value=0
+spring.redis.host=127.0.0.1
+spring.redis.port=6379
+spring.redis.database=0
+#spring.redis.password=0
+spring.redis.lettuce.pool.max-active=10
+spring.redis.jedis.pool.max-idle=10
+spring.redis.lettuce.pool.min-idle=1
+spring.redis.jedis.pool.time-between-eviction-runs=10s
+spring.mail.host=smtp.qq.com
+spring.mail.username=YOUR_MAIL_USERNAME@qq.com
+spring.mail.password=YOUR_MAIL_AUTH_CODE
+spring.mail.default-encoding=UTF-8
+spring.mail.port=465
+spring.mail.protocol=smtp
+server.tomcat.uri-encoding=UTF-8
+server.tomcat.threads.max=1000
+server.tomcat.threads.min-spare=30
+xunfei.client.appid=YOUR_XUNFEI_APPID
+xunfei.client.apiSecret=YOUR_XUNFEI_API_SECRET
+xunfei.client.apiKey=YOUR_XUNFEI_API_KEY
+
+# DeepSeek API（密钥通过环境变量注入）
+deepseek.api.key=${DEEPSEEK_API_KEY:}
+deepseek.api.base-url=${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+deepseek.api.model=${DEEPSEEK_MODEL:deepseek-chat}
+
+# Agent 配置
+agent.max-tool-rounds=4
+# 多轮记忆：回灌给模型的历史对话轮数（一轮=用户问+AI答）。0 表示关闭，退化为单轮问答
+agent.history-turns=6
+# 按用户问题动态裁剪工具清单（true=只下发相关工具，false=始终全量下发）
+agent.dynamic-tools=true
+
+# 智谱 API
+zhipu.api.key=${ZHIPU_API_KEY:}
+zhipu.api.base-url=https://open.bigmodel.cn/api/paas/v4
+zhipu.api.model=glm-4.6v
+
+aliyun.access-key-id=${ALIYUN_ACCESS_KEY_ID:}
+aliyun.access-key-secret=${ALIYUN_ACCESS_KEY_SECRET:}
+
+# 源码中引用的外部服务密钥（脱敏后从配置读取）
+wx.miniapp.secret=YOUR_WX_MINIAPP_SECRET
+qweather.api.key=YOUR_QWEATHER_API_KEY
+xunfei.ltp.api-key=YOUR_XUNFEI_LTP_API_KEY
+baidu.map.ak=YOUR_BAIDU_MAP_AK
+gaode.map.key=YOUR_GAODE_MAP_KEY
+aliyun.oss.access-key-id=YOUR_ALIYUN_OSS_ACCESS_KEY_ID
+aliyun.oss.access-key-secret=YOUR_ALIYUN_OSS_ACCESS_KEY_SECRET

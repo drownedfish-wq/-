@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 命名空间必须与 FoodOrderMapper 接口全路径一致 -->
+<mapper namespace="com.cxx.mapper.FoodOrderMapper">
+
+    <!-- 根据用户ID查询订单列表 -->
+    <select id="selectOrdersByUserId" resultType="com.cxx.entity.FoodOrder">
+        SELECT * FROM food_order WHERE user_id = #{userId} ORDER BY create_time DESC
+    </select>
+
+</mapper>

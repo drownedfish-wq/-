@@ -1,0 +1,910 @@
+{
+	"easycom": {
+		"^tn-(.*)": "@/tuniao-ui/components/tn-$1/tn-$1.vue",
+		"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+	},
+	"pages": [
+		{
+			"path": "pages/index",
+			"style": {
+				"mp-weixin": {
+					"disableScroll": true,
+					"enablePullDownRefresh": true
+				},
+				"app-plus": {
+					"bounce": "none"
+				},
+				"mp-alipay": {
+					"allowsBounceVertical": "NO"
+				},
+				"mp-baidu": {
+					"disableScroll": true
+				}
+			}
+		}
+	],
+	"subPackages": [
+		{
+			"root": "tabbarPages",
+			"pages": [
+				{
+					"path": "index-shell",
+					"style": {
+						"mp-weixin": {
+							"disableScroll": true,
+							"enablePullDownRefresh": true
+						},
+						"app-plus": {
+							"bounce": "none"
+						},
+						"mp-alipay": {
+							"allowsBounceVertical": "NO"
+						},
+						"mp-baidu": {
+							"disableScroll": true
+						}
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/map",
+			"pages": [
+				{
+					"path": "choose-location",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "followshootpages",
+			"pages": [
+				{
+					"path": "follow-shoot-booking",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "follow-shoot-success",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "follow-shoot-orders",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "messagePages",
+			"pages": [
+				{
+					"path": "privateChat",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path": "groupChat",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path" : "contacts",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path" : "members",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				}
+			]
+		},
+		{
+			"root": "partnerPages",
+			"pages": [
+				{
+					"path": "accountManagement",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "activityOderation",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "applyManagement",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "interestPages",
+			"pages": [
+				{
+					"path": "chat",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "my-like-blog",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "my-save-video",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "publish",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path" : "turntable",
+					"style" : {
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "authentication",
+			"pages": [
+				{
+					"path" : "real-authentication",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path": "face-authentication",
+					"style": {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false,
+						"navigationBarBackgroundColor": "#F6f7f8",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path": "local-guide-apply",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#FFF8F0",
+						"navigationStyle": "default"
+					}
+				}
+			]
+		},
+		{
+			"root": "homePages",
+			"pages": [
+				{
+					"path": "about",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "search",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "loading",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "bigModel/bigModel",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "aiChat/aiChat",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationStyle": "custom"
+					}
+				},
+				{
+					"path": "itinerary/collab-home",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationStyle": "custom"
+					}
+				},
+				{
+					"path": "itinerary/itinerary",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationStyle": "custom"
+					}
+				},
+				{
+					"path": "itinerary/itinerary-history",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationStyle": "custom"
+					}
+				},
+				{
+					"path": "itinerary/itinerary-collab",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false,
+						"navigationStyle": "custom"
+					}
+				},
+				{
+					"path": "Strategy/Strategy",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path" : "vr",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : true,
+						"onReachBottomDistance": 300
+					}
+				},
+				{
+					"path" : "destination",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false,
+						"navigationBarBackgroundColor": "#FFFFFF",
+						"navigationStyle": "default"
+					}
+				},
+				{
+					"path" : "login/login",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		}, 
+		{
+			"root": "routePages",
+			"pages": [
+				{
+					"path" : "route-list",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				}, 
+				{
+					"path" : "route-detail",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh": false
+					}
+				}, 
+				{
+					"path" : "route-order",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "route-create",
+					"style": {
+						"navigationBarTitleText": "",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "route-info",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "myPages",
+			"pages": [
+				{
+					"path": "avatar",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "blog/blog",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": true,
+						"navigationBarBackgroundColor": "#694d9f"
+					}
+				},
+				{
+					"path": "video/video",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "addressPages",
+			"pages": [
+				{
+					"path" : "address",
+					"style" : {
+						"navigationBarTitleText" : ""
+					}
+				},
+				{
+					"path" : "add-address",
+					"style" : {
+						"navigationBarTitleText" : ""
+					}
+				},
+				{
+					"path" : "update-address",
+					"style" : {
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "circlePages",
+			"pages": [
+				{
+					"path": "blogger",
+					"style": {
+						"onReachBottomDistance": 500,
+						"navigationBarTitleText": "个人主页",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "edit",
+					"style": {
+						"navigationBarTitleText": "发布动态",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "ranking",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "create",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "build",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "reserve",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path" : "vr",
+					"style" : {
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		}, 
+		{
+			"root": "activityPages",
+			"pages": [
+				{
+					"path": "editor/editor",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "strategyPages/strategyPages",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path": "travelPages/travelPages",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": true
+					}
+				},
+				{
+					"path" : "activity",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh": true,
+						"onReachBottomDistance": 300,
+						"navigationStyle": "default",
+						"navigationBarBackgroundColor": "#f6f7f8"
+					}
+				}
+			]
+		}, 
+		{
+			"root": "preferredPages",
+			"pages": [
+				{
+					"path": "checkout",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "order",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "product",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "stream/stream",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "coupon",
+					"style": {
+                        "navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "collect",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "reviews",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "topic",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/preferredPages",
+			"pages": [
+				{
+					"path": "cart",
+					"style": {
+                        "navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "searchPages",
+			"pages": [
+				{
+					"path": "attractionInfo",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "searchResult",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "classfiy",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "firendList",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "userHome",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path" : "myQRCode",
+					"style" : {
+						"navigationBarTitleText" : "",
+						"enablePullDownRefresh" : false
+					}
+				}
+			]
+		}, 
+		{
+			"root": "ticketPages",
+			"pages": [
+				{
+					"path": "ticket-search",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "ticket-list",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "ticket-detail",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "ticket-order",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "hotelPages",
+			"pages": [
+				{
+					"path": "hotel-list",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "hotel-detail",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "hotel-order",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "foodPages",
+			"pages": [
+				{
+					"path": "food-list",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "food-detail",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "food-reservation",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "reservation-success",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "food-order",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "minePages",
+			"pages": [
+				{
+					"path": "protocol",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "set",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "help",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "integral",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "signed",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "safety",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "default",
+					"style": {
+                        "navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "reward",
+					"style": {
+                        "navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "content",
+					"style": {
+                        "navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "found/found",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "insurancePages",
+			"pages": [
+				{
+					"path": "insurance-list",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "insurance-detail",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path" : "insurance-order",
+					"style" : 
+					{
+						"navigationBarTitleText" : ""
+					}
+				}
+			]
+		},
+		{
+			"root": "taxiPages",
+			"pages": [
+				{
+					"path": "taxi-home",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "taxi-order",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "taxi-history",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "walletPages",
+			"pages": [
+				{
+					"path": "my-wallet",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "all-records",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "shop",
+			"pages": [
+				{
+					"path": "home",
+					"style": {
+						"navigationBarTitleText": "",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		},
+		{
+			"root": "weatherPages",
+			"pages": [
+				{
+					"path": "weather-home",
+					"style": {
+						"navigationBarTitleText": "天气出行",
+						"enablePullDownRefresh": false
+					}
+				}
+			]
+		}
+	],
+	"globalStyle": {
+		"navigationStyle": "custom",
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	}
+}
+

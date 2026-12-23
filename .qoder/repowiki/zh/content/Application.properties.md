@@ -287,7 +287,7 @@ A --> A1[host: smtp.qq.com]
 A --> A2[port: 465]
 A --> A3[protocol: smtp]
 B --> B1[username: 3331480881@qq.com]
-B --> B2[password: lltccljxdunedbab]
+B --> B2[password: YOUR_MAIL_AUTH_CODE]
 C --> C1[starttls: true]
 C --> C2[ssl: true]
 C --> C3[socketFactory.port: 465]
@@ -304,7 +304,7 @@ D --> D1[default-encoding: UTF-8]
 |---------|-----|------|
 | host | smtp.qq.com | QQ邮箱SMTP服务器 |
 | username | 3331480881@qq.com | 发送邮箱地址 |
-| password | lltccljxdunedbab | 授权码（非登录密码） |
+| password | YOUR_MAIL_AUTH_CODE | 授权码（非登录密码） |
 | port | 465 | SSL端口号 |
 | ssl.enable | true | 启用SSL加密 |
 | starttls.enable | true | 启用STARTTLS |
@@ -353,21 +353,21 @@ E --> F
 | 参数名称 | 值 | 说明 |
 |---------|-----|------|
 | appid | d28c77d4 | 应用ID |
-| apiSecret | Zjc5OTI1ZmIzYzM1OWYwMmU2ZDRjODEy | API密钥 |
-| apiKey | cbe60665ae47e3c6060dc8f54b5ef003 | API密钥 |
+| apiSecret | YOUR_XUNFEI_API_SECRET | API密钥 |
+| apiKey | YOUR_XUNFEI_API_KEY | API密钥 |
 | baseUrl | https://spark-api.xfyun.cn | API基础URL |
 
 #### DeepSeek配置
 | 参数名称 | 值 | 说明 |
 |---------|-----|------|
-| api.key | sk-03162b8b45924e71a986c3a797c3573b | API密钥 |
+| api.key | YOUR_DEEPSEEK_API_KEY | API密钥 |
 | api.base-url | https://api.deepseek.com | API基础URL |
 | api.model | deepseek-chat | 使用模型 |
 
 #### 智谱AI配置
 | 参数名称 | 值 | 说明 |
 |---------|-----|------|
-| api.key | 58a1534ba40647ea804d9eefef774226.dYpMxgzW1MsT9YaZ | API密钥 |
+| api.key | YOUR_ZHIPU_API_KEY | API密钥 |
 | api.base-url | https://open.bigmodel.cn/api/paas/v4 | API基础URL |
 | api.model | glm-4.6v | 使用模型 |
 

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cxx.mapper.HolidayConfigMapper">
+
+    <resultMap id="HolidayConfigRM" type="com.cxx.entity.HolidayConfig">
+        <id     column="id"           property="id"/>
+        <result column="holiday_date" property="holidayDate"/>
+        <result column="holiday_name" property="holidayName"/>
+        <result column="is_holiday"   property="isHoliday"/>
+        <result column="peak_level"   property="peakLevel"/>
+        <result column="tip"          property="tip"/>
+        <result column="year"         property="year"/>
+        <result column="create_time"  property="createTime"/>
+        <result column="update_time"  property="updateTime"/>
+    </resultMap>
+
+    <!-- 按日期范围查询节假日 -->
+    <select id="selectByDateRange" resultMap="HolidayConfigRM">
+        SELECT id, holiday_date, holiday_name, is_holiday, peak_level, tip, year,
+               create_time, update_time
+        FROM holiday_config
+        WHERE holiday_date BETWEEN #{startDate} AND #{endDate}
+        ORDER BY holiday_date ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cxx.mapper.TaxiOrderMapper">
+    
+    <!-- 获取用户的订单列表 -->
+    <select id="getOrdersByUserId" resultType="com.cxx.vo.TaxiOrderVO">
+        SELECT
+            t.id,
+            t.user_id as userId,
+            t.order_no,
+            t.start_address,
+            t.end_address,
+            t.distance_km,
+            t.price,
+            t.status,
+            t.pay_status as payStatus,
+            d.real_name as driverName,
+            d.plate_no as carNumber,
+            d.car_type as carType,
+            t.create_time
+        FROM
+            taxi_order t
+        LEFT JOIN
+            driver d ON t.driver_id = d.id
+        WHERE
+            t.user_id = #{userId}
+            AND t.deleted = 0
+        ORDER BY
+            t.create_time DESC
+    </select>
+    
+    <!-- 获取订单详情 -->
+    <select id="getOrderById" resultType="com.cxx.vo.TaxiOrderVO">
+        SELECT
+            t.id,
+            t.user_id as userId,
+            t.order_no,
+            t.start_address,
+            t.end_address,
+            t.distance_km,
+            t.price,
+            t.status,
+            t.pay_status as payStatus,
+            d.real_name as driverName,
+            d.plate_no as carNumber,
+            d.car_type as carType,
+            t.create_time
+        FROM
+            taxi_order t
+        LEFT JOIN
+            driver d ON t.driver_id = d.id
+        WHERE
+            t.id = #{id}
+            AND t.deleted = 0
+    </select>
+</mapper>

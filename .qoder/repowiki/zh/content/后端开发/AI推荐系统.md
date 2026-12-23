@@ -631,12 +631,12 @@ AI服务配置通过Spring Boot的配置属性进行管理：
 
 | 配置项 | 值示例 | 说明 |
 |--------|--------|------|
-| deepseek.api.key | sk-03162b8b45924e71a986c3a797c3573b | DeepSeek API密钥 |
+| deepseek.api.key | YOUR_DEEPSEEK_API_KEY | DeepSeek API密钥 |
 | deepseek.api.base-url | https://api.deepseek.com | DeepSeek API基础URL |
 | deepseek.api.model | deepseek-chat | DeepSeek使用的模型 |
 | deepseek.api.temperature | 0.7 | 生成温度参数 |
 | deepseek.api.max-tokens | 2048 | 最大生成token数 |
-| zhipu.api.key | 58a1534ba40647ea804d9eefef774226... | 智谱AI API密钥 |
+| zhipu.api.key | YOUR_ZHIPU_API_KEY... | 智谱AI API密钥 |
 | zhipu.api.base-url | https://open.bigmodel.cn/api/paas/v4 | API基础URL |
 | zhipu.api.model | glm-4.6vl0.2 | 使用的模型名称 |
 

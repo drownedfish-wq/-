@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 关键：namespace必须和Mapper接口的全类名完全一致 -->
+<mapper namespace="com.cxx.mapper.InsuranceOrderMapper">
+
+    <!-- 定义通用的结果映射，避免重复配置字段映射 -->
+    <resultMap id="InsuranceOrderResultMap" type="com.cxx.entity.InsuranceOrder">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="insurance_id" property="insuranceId"/>
+        <result column="start_time" property="startTime"/>
+        <result column="end_time" property="endTime"/>
+        <result column="total_price" property="totalPrice"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 2. 对应接口方法：getInsuranceOrdersByUserId(@Param("userId") Long userId) -->
+    <select id="getInsuranceOrdersByUserId" parameterType="java.lang.Long" resultMap="InsuranceOrderResultMap">
+        SELECT
+            id,
+            user_id,
+            insurance_id,
+            start_time,
+            end_time,
+            total_price,
+            status,
+            create_time,
+            update_time
+        FROM insurance_order
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- 3. 对应接口方法：getInsuranceOrderById(@Param("id") Long id) -->
+    <select id="getInsuranceOrderById" parameterType="java.lang.Long" resultMap="InsuranceOrderResultMap">
+        SELECT
+            id,
+            user_id,
+            insurance_id,
+            start_time,
+            end_time,
+            total_price,
+            status,
+            create_time,
+            update_time
+        FROM insurance_order
+        WHERE id = #{id}
+    </select>
+
+    <!-- 4. 对应接口方法：updateInsuranceOrderStatus(@Param("id") Long id, @Param("status") Integer status) -->
+    <update id="updateInsuranceOrderStatus">
+        UPDATE insurance_order
+        SET
+        status = #{status},
+        update_time = NOW()  <!-- 自动更新修改时间，也可以用#{updateTime}从参数传入 -->
+        WHERE id = #{id}
+    </update>
+
+    <!-- 5. 对应接口方法：getInsuranceOrdersByInsuranceId(@Param("insuranceId") Long insuranceId) -->
+    <select id="getInsuranceOrdersByInsuranceId" parameterType="java.lang.Long" resultMap="InsuranceOrderResultMap">
+        SELECT
+            id,
+            user_id,
+            insurance_id,
+            start_time,
+            end_time,
+            total_price,
+            status,
+            create_time,
+            update_time
+        FROM insurance_order
+        WHERE insurance_id = #{insuranceId}
+    </select>
+
+    <!-- InsuranceOrderMapper.xml -->
+    <insert id="createInsuranceOrder" parameterType="com.cxx.entity.InsuranceOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO insurance_order (
+            user_id, insurance_id, start_time, end_time,
+            total_price, status, create_time, update_time
+        ) VALUES (
+                     #{userId}, #{insuranceId}, #{startTime}, #{endTime},
+                     #{totalPrice}, #{status}, #{createTime}, #{updateTime}
+                 )
+    </insert>
+
+</mapper>

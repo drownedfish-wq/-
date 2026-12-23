@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cxx.mapper.UserMapper">
+    <update id="updateUsername">
+        update user
+        set username=#{username}
+        where id = #{userId}
+    </update>
+    <update id="updatePassword">
+        update user
+        set password=#{newPassword}
+        where password = #{password}
+          and email = #{email}
+    </update>
+    <update id="updateAvatar">
+        update user
+        set avatar=#{avatar}
+        where id = #{userId}
+    </update>
+    <select id="getUsers" resultType="com.cxx.entity.User">
+        select a.*
+        from user a
+        where id != #{usersId}
+        order by rand()
+        limit 15
+    </select>
+</mapper>

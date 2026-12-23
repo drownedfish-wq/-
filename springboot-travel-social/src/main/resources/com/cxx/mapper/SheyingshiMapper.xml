@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cxx.mapper.SheyingshiMapper">
+
+    <select id="selectOnDuty" resultType="com.cxx.entity.Sheyingshi">
+        SELECT * FROM sheyingshi WHERE zt = 1 AND scbz = 0
+    </select>
+
+    <select id="selectByJb" resultType="com.cxx.entity.Sheyingshi">
+        SELECT * FROM sheyingshi WHERE jb = #{jb} AND zt = 1 AND scbz = 0
+    </select>
+</mapper>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cxx.mapper.HotelOrderMapper">
+
+    <select id="selectOrdersByUserId" resultType="com.cxx.entity.HotelOrder">
+        SELECT
+            ho.*,
+            h.name AS hotelName,
+            h.address AS hotelAddress,
+            h.phone AS hotelPhone
+        FROM hotel_order ho
+                 LEFT JOIN hotel h ON ho.hotel_id = h.id
+        WHERE ho.user_id = #{userId}
+        ORDER BY ho.create_time DESC
+    </select>
+
+    <insert id="insertHotelOrder" parameterType="com.cxx.entity.HotelOrder">
+        INSERT INTO hotel_order (
+        user_id, hotel_id, checkin_date, checkout_date,
+        guest_num, contact_phone, total_price,
+        status, create_time, update_time
+        ) VALUES (
+        #{userId}, #{hotelId}, #{checkinDate}, #{checkoutDate},
+        #{guestNum}, #{contactPhone}, #{totalPrice},
+        #{status}, NOW(), NOW()
+        )
+    </insert>
+    
+    <!-- 根据订单ID查询订单 -->
+    <select id="selectOrderById" resultType="com.cxx.entity.HotelOrder">
+        SELECT
+            id, user_id, hotel_id, checkin_date, checkout_date,
+            guest_num, contact_phone, total_days, total_price, status,
+            create_time, update_time
+        FROM hotel_order
+        WHERE id = #{id}
+    </select>
+    
+    <!-- 更新订单状态 -->
+    <update id="updateOrderStatus">
+        UPDATE hotel_order
+        SET status = #{status}, update_time = NOW()
+        WHERE id = #{id} AND status = 0
+    </update>
+</mapper>

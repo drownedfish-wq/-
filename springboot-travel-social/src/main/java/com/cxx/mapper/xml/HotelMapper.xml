@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 命名空间必须与 HotelMapper 接口全路径一致 -->
+<mapper namespace="com.cxx.mapper.HotelMapper">
+
+    <!-- 无需编写 SQL 标签！基础CRUD和条件查询由 MyBatis-Plus 自动生成 -->
+    <!-- 若后续需要复杂查询（如多表关联、自定义SQL），可在此添加 <select>|<insert> 等标签 -->
+
+</mapper>
