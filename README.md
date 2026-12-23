@@ -187,6 +187,7 @@
 | 2026-11-06 | 建立事实卡；核验 8 项差异；记录图片存储方案与 33 个图片字段 | 代码检索 + `travel_1` 实测 + 论文正文比对 |
 | 2026-11-26 | AI 能力增强：工具 7→10；新增多轮记忆、动态工具裁剪、用户身份注入、RAG 相关性加权打分；前端 aiChat/home 配色迁移至 Meridian Warm | `ToolRegistry` / `AgentController` / `BlogServiceImpl` / `aiChat.vue` / `home.vue` |
 | 2026-11-26 | 前端现代化：攻略列表改卡片式；轮播节奏与 Ken Burns 微动效；H5 桌面端居中「手机画布」（manifest `rpxCalcMaxDeviceWidth=750` + `#app` max-width/transform）；悬浮球按画布边界定位 | `home.vue` / `App.vue` / `manifest.json` / `ai-sprite.vue` |
+| 2026-12-23 | 源码 6 处硬编码密钥改为 `@Value` 从配置读取（AliOSS、微信登录、和风天气、讯飞 LTP、百度地图、高德地图）；新增 `application.properties.example`，真实配置加入 `.gitignore` 不提交；`.qoder` 文档与方案 md 中明文密钥替换为占位符 | `AliOSSUtils` / `WxLoginServiceImpl` / `WeatherServiceImpl` / `XfAPIUtils` / `MapApiUtils` / `RoutePlanningUtils` |
 
 ### 五之补：H5 部署观感说明（论文/答辩可引用）
 
